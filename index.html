@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contatore Sprechi & Bacheca Riuso</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef7f2;
+      color: #1e293b;
+      padding: 20px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      color: #0f766e;
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    .box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .box h2 {
+      color: #0f766e;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    input, select, textarea {
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #ffffff;
+      color: #1e293b;
+    }
+
+    input[type="text"] {
+      flex: 1 1 220px;
+    }
+
+    input[type="number"] {
+      width: 95px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 70px;
+      margin-top: 10px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0f766e;
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    button:hover {
+      background: #115e59;
+    }
+
+    button.btn-grey {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    button.btn-grey:hover {
+      background: #cbd5e1;
+    }
+
+    .quick-list {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .quick-btn {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: normal;
+    }
+
+    .quick-btn:hover {
+      background: #ccfbf1;
+    }
+
+    .output {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .filters button.active {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    .post-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+
+    .post-card.done {
+      background: #f1f5f9;
+      opacity: 0.75;
+    }
+
+    .post-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 0.8rem;
+      background: #ccfbf1;
+      color: #0f766e;
+    }
+
+    .post-title {
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .post-actions button {
+      padding: 6px 12px;
+      font-size: 0.82rem;
+    }
+
+    .comments {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .comment {
+      background: #f8fafc;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    .comment-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .comment-row input {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.86rem;
+    }
+
+    .comment-row button {
+      padding: 7px 12px;
+      font-size: 0.84rem;
+    }
+
+    .hint {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Contatore Sprechi & Bacheca Riuso</h1>
+      <p>Stima lo spreco di un oggetto e pubblica ciò che vuoi regalare, scambiare o vendere</p>
+    </header>
+
+    <!-- 1. CONTATORE SPRECHI -->
+    <div class="box">
+      <h2>1. Contatore di spreco per oggetto</h2>
+      <p>Scrivi un oggetto e scegli la quantità per vedere una stima indicativa.</p>
+
+      <div class="row">
+        <input type="text" id="wasteInput" placeholder="Es. bottiglia di plastica, scontrino, cartone, buccia..." />
+        <input type="number" id="wasteQty" min="1" max="10000" value="1" />
+        <button type="button" id="wasteBtn">Calcola</button>
+      </div>
+
+      <div class="quick-list">
+        <span>Esempi:</span>
+        <button type="button" class="quick-btn" data-val="bottiglia di plastica">Bottiglia plastica</button>
+        <button type="button" class="quick-btn" data-val="scontrino">Scontrino</button>
+        <button type="button" class="quick-btn" data-val="scatola di cartone">Cartone</button>
+        <button type="button" class="quick-btn" data-val="buccia di banana">Buccia banana</button>
+        <button type="button" class="quick-btn" data-val="barattolo di vetro">Barattolo vetro</button>
+      </div>
+
+      <div class="output" id="wasteOutput"></div>
+    </div>
+
+    <!-- 2. BACHECA REGALA / SCAMBIA / COMPRA -->
+    <div class="box">
+      <h2>2. Bacheca Regala / Scambia / Vendi</h2>
+      <p>Pubblica un annuncio rapido per regalare, scambiare o vendere oggetti.</p>
+
+      <div class="row">
+        <input type="text" id="pubAuthor" placeholder="Tuo nome o classe (es. Luca - 2A)" />
+        <select id="pubType">
+          <option value="regalo">Regalo</option>
+          <option value="scambio">Scambio</option>
+          <option value="vendo">Vendo / Cerco</option>
+        </select>
+        <input type="text" id="pubPrice" placeholder="Prezzo o scambio (es. Gratis / 4 €)" />
+      </div>
+
+      <div class="row">
+        <input type="text" id="pubTitle" placeholder="Cosa vuoi regalare, scambiare o vendere?" />
+        <input type="text" id="pubContact" placeholder="Contatto o luogo di ritiro" />
+      </div>
+
+      <textarea id="pubDesc" placeholder="Scrivi una breve descrizione..."></textarea>
+
+      <div class="row">
+        <button type="button" id="pubBtn">Pubblica</button>
+      </div>
+
+      <div class="filters">
+        <button type="button" class="btn-grey active" data-filter="all">Tutti</button>
+        <button type="button" class="btn-grey" data-filter="regalo">Regalo</button>
+        <button type="button" class="btn-grey" data-filter="scambio">Scambio</button>
+        <button type="button" class="btn-grey" data-filter="vendo">Vendo / Cerco</button>
+      </div>
+
+      <div id="postsList"></div>
+      <p class="hint">Gli annunci restano salvati nel browser su questo dispositivo.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var itemsInfo = [
+        { keys: ["bottiglia", "plastica", "pet", "acqua"], name: "Bottiglia in plastica", grams: 15, life: "Molto lunga se dispersa", tip: "Preferisci una borraccia riutilizzabile; se usi plastica, svuotala e schiacciala." },
+        { keys: ["scontrino", "carta termica"], name: "Scontrino", grams: 2, life: "Breve in natura, ma spesso non riciclabile nella carta", tip: "Spesso va nell'indifferenziato: controlla le regole locali." },
+        { keys: ["cartone", "scatola", "pacco", "carta"], name: "Scatola / Carta", grams: 90, life: "Pochi mesi se umida", tip: "Appiattisci le scatole e mettile nella raccolta della carta." },
+        { keys: ["buccia", "banana", "mela", "cibo", "umido", "organico", "caffe", "caffè"], name: "Scarto organico (umido)", grams: 80, life: "Poche settimane o mesi", tip: "Ottimo per compostaggio e recupero organico." },
+        { keys: ["vetro", "barattolo", "vasetto"], name: "Oggetto in vetro", grams: 220, life: "Lunga se non riciclato, ma riciclabile più volte", tip: "Svuotalo bene o riusalo per conservare oggetti." }
+      ];
+
+      var STORAGE_KEY = "bacheca_riuso_finale_v1";
+      var currentFilter = "all";
+      var posts = [];
+
+      function escapeText(str) {
+        return String(str || "")
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """);
+      }
+
+      function calcWaste() {
+        var inputEl = document.getElementById("wasteInput");
+        var qtyEl = document.getElementById("wasteQty");
+        var out = document.getElementById("wasteOutput");
+        if (!inputEl || !qtyEl || !out) return;
+
+        var text = inputEl.value.trim().toLowerCase();
+        var qty = parseInt(qtyEl.value, 10);
+        if (isNaN(qty) || qty < 1) qty = 1;
+
+        if (!text) {
+          out.innerHTML = "<strong>Inserisci un oggetto</strong> oppure clicca su uno degli esempi qui sopra.";
+          return;
+        }
+
+        var found = null;
+        for (var i = 0; i < itemsInfo.length; i++) {
+          for (var j = 0; j < itemsInfo[i].keys.length; j++) {
+            if (text.indexOf(itemsInfo[i].keys[j]) !== -1) {
+              found = itemsInfo[i];
+              break;
+            }
+          }
+          if (found) break;
+        }
+
+        var label = found ? found.name : text;
+        var gramsTotal = (found ? found.grams : 35) * qty;
+        var life = found ? found.life : "Dipende dal materiale dell'oggetto";
+        var tip = found ? found.tip : "Controlla il materiale e valuta se puoi riusarlo o regalarlo prima di buttarlo.";
+        var weightStr = gramsTotal >= 1000 ? (gramsTotal / 1000).toFixed(2) + " kg" : gramsTotal + " g";
+
+        out.innerHTML =
+          "<div><strong>Oggetto:</strong> " + escapeText(label) + " (x" + qty + ")</div>" +
+          "<div><strong>Peso indicativo stimato:</strong> " + weightStr + "</div>" +
+          "<div><strong>Persistenza:</strong> " + escapeText(life) + "</div>" +
+          "<div style='margin-top:6px;'>" + escapeText(tip) + "</div>";
+      }
+
+      function loadData() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              posts = parsed;
+              return;
+            }
+          }
+        } catch (e) {}
+        posts = [];
+      }
+
+      function saveData() {
+        try {
